@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'tareas/style.css' %}">
+    <title>Lista de Tareas</title>
+   
+</head>
+
+  <body>
+  <img src="{% static 'tareas/tablero.jpg' %}" alt="Fondo" id="fondo-img">
+  <div id="contenido">
+    
+    <h1>Mis Tareas</h1>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="titulo" placeholder="Escribe una nueva tarea" required>
+      <button type="submit">Agregar</button>
+    </form>
+    <hr>
+    <ul>
+      {% for tarea in tareas %}
+        <li>
+          <span class="{% if tarea.completada %}completada{% endif %}">{{ tarea.titulo }}</span>
+          <div class="acciones">
+            <a href="{% url 'completar_tarea' tarea.id %}" class="btn btn-toggle">
+              {% if tarea.completada %}↩️ Desmarcar{% else %}✅ Completo{% endif %}
+            </a>
+            <a href="{% url 'eliminar_tarea' tarea.id %}" class="btn btn-delete"
+              onclick="return confirm('¿Seguro que quieres eliminar esta tarea?')">🗑️ Eliminar</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>No hay tareas todavía.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
+
